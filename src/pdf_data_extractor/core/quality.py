@@ -30,7 +30,7 @@ class DataQualityProcessor:
         """Infer numeric and datetime columns where possible."""
         result = df.copy()
         for col in result.columns:
-            if result[col].dtype == object:
+            if not pd.api.types.is_numeric_dtype(result[col]):
                 # Try numeric
                 try:
                     numeric = pd.to_numeric(result[col], errors="coerce")
