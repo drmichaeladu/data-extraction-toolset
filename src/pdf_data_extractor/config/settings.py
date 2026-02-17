@@ -6,6 +6,7 @@ from typing import Any, Dict, Optional
 
 try:
     import yaml
+
     YAML_AVAILABLE = True
 except ImportError:
     YAML_AVAILABLE = False
@@ -30,7 +31,9 @@ class Settings:
         """Load configuration from file and environment variables."""
         # Default configuration
         self._config = {
-            "default_pdf": str(self._base_dir / "PDF book file 2017v2ab (15th Jan. 2019)_ Final.pdf"),
+            "default_pdf": str(
+                self._base_dir / "PDF book file 2017v2ab (15th Jan. 2019)_ Final.pdf"
+            ),
             "default_output": str(self._base_dir / "PDF_extracted_tables.xlsx"),
             "merge_from": "Page_15_Table_1",
             "export_format": "excel",

@@ -1,6 +1,5 @@
 """Production-ready data quality processing module."""
 
-import logging
 import unicodedata
 from typing import List
 
@@ -21,9 +20,7 @@ class DataQualityProcessor:
         for col in result.select_dtypes(include=["object"]).columns:
             result[col] = result[col].apply(
                 lambda x: (
-                    unicodedata.normalize("NFC", str(x))
-                    if pd.notna(x) and str(x).strip()
-                    else x
+                    unicodedata.normalize("NFC", str(x)) if pd.notna(x) and str(x).strip() else x
                 )
             )
         return result

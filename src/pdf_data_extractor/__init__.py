@@ -14,8 +14,8 @@ Example:
 __version__ = "1.0.0"
 __author__ = "Data Extraction Toolset"
 
-from pdf_data_extractor.core.extractor import PDFExtractor
 from pdf_data_extractor.core.exporter import DataExporter
+from pdf_data_extractor.core.extractor import PDFExtractor
 from pdf_data_extractor.core.quality import DataQualityProcessor
 
 __all__ = [

@@ -1,6 +1,5 @@
 """Production-ready PDF table extraction module."""
 
-import logging
 import re
 from pathlib import Path
 from typing import Callable, List, Optional, Set
@@ -56,8 +55,7 @@ class PDFExtractor:
         file_size_mb = pdf_path.stat().st_size / (1024 * 1024)
         if file_size_mb > self.max_file_size_mb:
             raise ValidationError(
-                f"File size ({file_size_mb:.2f} MB) exceeds maximum "
-                f"({self.max_file_size_mb} MB)"
+                f"File size ({file_size_mb:.2f} MB) exceeds maximum ({self.max_file_size_mb} MB)"
             )
 
         # Check file extension
@@ -187,9 +185,7 @@ class PDFExtractor:
                                     # Use first row as header if it looks like headers
                                     if len(df) > 1:
                                         first_row_non_empty = sum(
-                                            1
-                                            for cell in df.iloc[0]
-                                            if str(cell).strip() != ""
+                                            1 for cell in df.iloc[0] if str(cell).strip() != ""
                                         )
                                         if first_row_non_empty >= len(df.columns) * 0.5:
                                             df.columns = df.iloc[0]

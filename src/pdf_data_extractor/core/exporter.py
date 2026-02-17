@@ -1,7 +1,6 @@
 """Production-ready data export module with multiple format support."""
 
 import json
-import logging
 from pathlib import Path
 from typing import List, Optional, Tuple
 
@@ -148,7 +147,7 @@ class DataExporter:
                     for idx in range(merge_start_idx):
                         df = tables[idx]
                         sheet_name = self.sanitize_sheet_name(
-                            df.attrs.get("origin", f"Table_{idx+1}")
+                            df.attrs.get("origin", f"Table_{idx + 1}")
                         )
                         base_name = sheet_name
                         counter = 1
@@ -156,7 +155,7 @@ class DataExporter:
                             sheet_name = self.sanitize_sheet_name(f"{base_name}_{counter}")
                             counter += 1
                         df.to_excel(writer, sheet_name=sheet_name, index=False)
-                        logger.debug(f"Exported table {idx+1} to sheet '{sheet_name}'")
+                        logger.debug(f"Exported table {idx + 1} to sheet '{sheet_name}'")
 
                     # Merge tables from merge point onwards
                     tables_to_merge = tables[merge_start_idx:]
@@ -179,7 +178,7 @@ class DataExporter:
                         )
                     for idx, df in enumerate(tables):
                         sheet_name = self.sanitize_sheet_name(
-                            df.attrs.get("origin", f"Table_{idx+1}")
+                            df.attrs.get("origin", f"Table_{idx + 1}")
                         )
                         base_name = sheet_name
                         counter = 1
@@ -187,7 +186,7 @@ class DataExporter:
                             sheet_name = self.sanitize_sheet_name(f"{base_name}_{counter}")
                             counter += 1
                         df.to_excel(writer, sheet_name=sheet_name, index=False)
-                        logger.debug(f"Exported table {idx+1} to sheet '{sheet_name}'")
+                        logger.debug(f"Exported table {idx + 1} to sheet '{sheet_name}'")
 
             logger.info(f"Successfully exported tables to '{output_path}'")
 
@@ -231,11 +230,11 @@ class DataExporter:
                 base = output_path.stem
                 parent = output_path.parent
                 for idx, df in enumerate(tables):
-                    name = df.attrs.get("origin", f"Table_{idx+1}")
+                    name = df.attrs.get("origin", f"Table_{idx + 1}")
                     safe = "".join(c if c.isalnum() or c in " _-" else "_" for c in name)
-                    path = parent / f"{base}_{idx+1}_{safe}.csv"
+                    path = parent / f"{base}_{idx + 1}_{safe}.csv"
                     df.to_csv(path, index=False, encoding="utf-8-sig")
-                    logger.info(f"Exported table {idx+1} to '{path}'")
+                    logger.info(f"Exported table {idx + 1} to '{path}'")
 
         except Exception as e:
             logger.error(f"Error exporting to CSV: {e}")
@@ -277,7 +276,7 @@ class DataExporter:
                     "merged": False,
                     "tables": [
                         {
-                            "origin": df.attrs.get("origin", f"Table_{i+1}"),
+                            "origin": df.attrs.get("origin", f"Table_{i + 1}"),
                             "data": df.to_dict(orient="records"),
                         }
                         for i, df in enumerate(tables)

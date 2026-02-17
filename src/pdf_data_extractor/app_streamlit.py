@@ -12,7 +12,7 @@ from typing import List
 import pandas as pd
 import streamlit as st
 
-from pdf_data_extractor.config.settings import Settings, load_settings
+from pdf_data_extractor.config.settings import load_settings
 from pdf_data_extractor.core.exporter import DataExporter
 from pdf_data_extractor.core.extractor import PDFExtractor
 from pdf_data_extractor.core.quality import DataQualityProcessor
@@ -122,7 +122,7 @@ with tab1:
     idx = st.selectbox(
         "Select table to preview",
         range(len(tables_all)),
-        format_func=lambda i: f"{i+1}. {sources[i]} ({len(tables_all[i])} rows)",
+        format_func=lambda i: f"{i + 1}. {sources[i]} ({len(tables_all[i])} rows)",
     )
     if idx is not None:
         st.dataframe(tables_all[idx], use_container_width=True)
@@ -134,9 +134,7 @@ with tab2:
     )
     if st.button("Export"):
         ext = (
-            ".xlsx"
-            if output_format == "excel"
-            else (".csv" if output_format == "csv" else ".json")
+            ".xlsx" if output_format == "excel" else (".csv" if output_format == "csv" else ".json")
         )
         output_path = Path(out_name).with_suffix(ext)
         if output_path.suffix != ext:
@@ -185,5 +183,5 @@ with tab2:
 
 with tab3:
     for i, (df, src) in enumerate(zip(tables_all, sources)):
-        with st.expander(f"{i+1}. {src} ({len(df)} rows × {len(df.columns)} cols)"):
+        with st.expander(f"{i + 1}. {src} ({len(df)} rows × {len(df.columns)} cols)"):
             st.dataframe(df.head(20), use_container_width=True)

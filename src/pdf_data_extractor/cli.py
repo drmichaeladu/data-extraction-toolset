@@ -155,10 +155,16 @@ def main() -> None:
 
     # Process configuration
     out_format = args.output_format or settings.get("export_format", "excel")
-    merge_point = None if args.merge_from == "auto" else (args.merge_from or settings.get("merge_from"))
+    merge_point = (
+        None if args.merge_from == "auto" else (args.merge_from or settings.get("merge_from"))
+    )
     no_merge_flag = args.no_merge or settings.get("no_merge", False)
     page_range_val = args.pages or settings.get("page_range")
-    infer = not args.no_infer_types if args.no_infer_types is not None else settings.get("infer_types", True)
+    infer = (
+        not args.no_infer_types
+        if args.no_infer_types is not None
+        else settings.get("infer_types", True)
+    )
     drop_empty = args.drop_empty_columns or settings.get("drop_empty_columns", False)
     dedup = args.deduplicate or settings.get("deduplicate", False)
 
@@ -219,11 +225,11 @@ def main() -> None:
             if args.preview:
                 for i, df in enumerate(tables[:5]):
                     logger.info(
-                        f"Table {i+1}: {df.attrs.get('origin','?')} - "
+                        f"Table {i + 1}: {df.attrs.get('origin', '?')} - "
                         f"{len(df)} rows x {len(df.columns)} cols"
                     )
                 if len(tables) > 5:
-                    logger.info(f"... and {len(tables)-5} more tables")
+                    logger.info(f"... and {len(tables) - 5} more tables")
                 continue
 
             if not tables:
@@ -232,11 +238,17 @@ def main() -> None:
 
             # Export
             if out_format == "csv":
-                exporter.export_to_csv(tables, output_path, merge_from=merge_point, no_merge=no_merge_flag)
+                exporter.export_to_csv(
+                    tables, output_path, merge_from=merge_point, no_merge=no_merge_flag
+                )
             elif out_format == "json":
-                exporter.export_to_json(tables, output_path, merge_from=merge_point, no_merge=no_merge_flag)
+                exporter.export_to_json(
+                    tables, output_path, merge_from=merge_point, no_merge=no_merge_flag
+                )
             else:
-                exporter.export_to_excel(tables, output_path, merge_from=merge_point, no_merge=no_merge_flag)
+                exporter.export_to_excel(
+                    tables, output_path, merge_from=merge_point, no_merge=no_merge_flag
+                )
 
             all_tables.extend(tables)
             logger.info(f"Extraction complete: {len(tables)} tables -> {output_path}")

@@ -1,8 +1,6 @@
 """Tests for data exporter module."""
 
 import pandas as pd
-import pytest
-from pathlib import Path
 
 from pdf_data_extractor.core.exporter import DataExporter
 

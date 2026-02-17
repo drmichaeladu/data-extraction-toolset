@@ -1,10 +1,9 @@
 """Tests for PDF extractor module."""
 
 import pytest
-from pathlib import Path
 
 from pdf_data_extractor.core.extractor import PDFExtractor
-from pdf_data_extractor.utils.exceptions import PDFExtractionError, ValidationError
+from pdf_data_extractor.utils.exceptions import ValidationError
 
 
 class TestPDFExtractor:

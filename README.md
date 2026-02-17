@@ -200,14 +200,19 @@ pytest tests/ -v --cov=src/pdf_data_extractor
 ### Code Quality
 
 ```bash
-# Format code
-black src/ tests/
+# Using Makefile (recommended)
+make lint          # Check for linting errors
+make lint-fix      # Auto-fix linting errors
+make format        # Format code
+make format-check  # Check formatting
+make check         # Run all checks
 
-# Lint code
-ruff check src/ tests/
+# Or using Python module directly
+python -m ruff check src/ tests/ --fix
+python -m ruff format src/ tests/
 
 # Type checking
-mypy src/
+python -m mypy src/
 ```
 
 ## Production Deployment

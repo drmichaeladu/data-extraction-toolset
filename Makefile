@@ -42,3 +42,17 @@ shell: ## Open shell in container
 
 shell-streamlit: ## Open shell in Streamlit container
 	docker run --rm -it pdf-data-extractor:streamlit /bin/bash
+
+lint: ## Lint code with ruff
+	python -m ruff check src/ tests/
+
+lint-fix: ## Lint and auto-fix code
+	python -m ruff check src/ tests/ --fix
+
+format: ## Format code with ruff
+	python -m ruff format src/ tests/
+
+format-check: ## Check code formatting
+	python -m ruff format src/ tests/ --check
+
+check: lint format-check ## Run all checks (lint + format check)
