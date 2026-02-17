@@ -1,0 +1,79 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+*.cover
+
+# Documentation (not needed in container)
+docs/
+*.md
+!README.md
+
+# CI/CD
+.github/
+
+# Logs
+*.log
+logs/
+
+# Output files
+*.xlsx
+*.csv
+*.json
+PDF_extracted_tables*
+
+# Temporary files
+*.tmp
+temp/
+tmp/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+Dockerfile*
+docker-compose.yml
+.dockerignore
+
+# Other
+CHANGELOG.md
+LICENSE
+MANIFEST.in
+PROJECT_STRUCTURE.md
+TEST_RESULTS.md
+CLEANUP_SUMMARY.md
+COMMIT_MESSAGE.txt
+README_PUSH.md
+PRE_COMMIT_CHECKLIST.md

@@ -1,0 +1,28 @@
+# PDF Data Extractor - Configuration Example
+# Copy this file to config.yaml and customize as needed
+
+# Default input/output paths (relative to config file or absolute)
+default_pdf: "PDF book file 2017v2ab (15th Jan. 2019)_ Final.pdf"
+default_output: "PDF_extracted_tables.xlsx"
+
+# Export settings
+merge_from: "Page_15_Table_1"  # Use "auto" for auto-detection
+export_format: "excel"  # excel, csv, json
+no_merge: false  # If true, export all tables separately
+
+# Extraction settings
+page_range: null  # e.g. "1-50" or "15,20-30" - null = all pages
+resume_on_error: true  # Continue processing if a page fails
+
+# Data quality
+infer_types: true  # Infer numeric/date columns
+drop_empty_columns: false
+deduplicate: false
+
+# Logging
+log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+log_file: null  # Path to log file, null = console only
+
+# Production settings
+max_file_size_mb: 100  # Maximum PDF file size in MB
+timeout_seconds: 300  # Processing timeout in seconds

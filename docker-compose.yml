@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  pdf-extractor-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pdf-data-extractor:latest
+    container_name: pdf-extractor-cli
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PDF_EXTRACT_LOG_LEVEL=INFO
+      - PDF_EXTRACT_LOG_FILE=/app/output/extraction.log
+    command: ["python", "-m", "pdf_data_extractor.cli", "-f", "/app/input", "-o", "/app/output/extracted_tables.xlsx"]
+    restart: "no"
+
+  pdf-extractor-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    image: pdf-data-extractor:streamlit
+    container_name: pdf-extractor-web
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PDF_EXTRACT_LOG_LEVEL=INFO
+      - PDF_EXTRACT_LOG_FILE=/app/output/app.log
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8501/_stcore/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

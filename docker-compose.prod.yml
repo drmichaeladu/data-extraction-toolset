@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  pdf-extractor-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    image: pdf-data-extractor:streamlit
+    container_name: pdf-extractor-web-prod
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PDF_EXTRACT_LOG_LEVEL=WARNING
+      - PDF_EXTRACT_LOG_FILE=/app/output/app.log
+      - PDF_EXTRACT_MAX_FILE_SIZE_MB=500
+      - PDF_EXTRACT_TIMEOUT_SECONDS=600
+    restart: always
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8501/_stcore/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 1G
